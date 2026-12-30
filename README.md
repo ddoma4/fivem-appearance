@@ -6,11 +6,19 @@ This resource was designed to manage all GTA V player/ped customization in only 
 
 ## Preview
 
-![Customization Preview](https://imgur.com/VgNAvgC.png "Customization Preview")
-![Customization Preview](https://i.imgur.com/wzY7XNu.png "Customization Preview")
-![Customization Preview](https://imgur.com/B0m6g6q.png "Customization Preview")
+![Clothes](.github/screenshots/clothes.jpg)
 
-The previews show the original interface. This version has a new one, built with HeroUI, that uses the theme each player saved in ox_lib.
+![Hair](.github/screenshots/hair.jpg)
+
+![Face features](.github/screenshots/face.jpg)
+
+This is a changed version of [fivem-appearance](https://github.com/pedr0fontoura/fivem-appearance) by pedr0fontoura. The interface is new, built with HeroUI, and uses the theme each player saved in [ddoma4/ox_lib](https://github.com/ddoma4/ox_lib).
+
+## Installation
+
+1. Download the zip from the [latest release](https://github.com/ddoma4/fivem-appearance/releases/latest). It's ready to use, with nothing to build.
+2. Unzip it into your server's `resources` folder.
+3. Add `ensure fivem-appearance` to `server.cfg`, after ox_lib.
 
 ## Command
 
