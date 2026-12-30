@@ -1,4 +1,4 @@
-// Sample data for `bun start`: ?lang=hu, ?ped=1 (not a freemode character), ?mode=light, ?accent=teal and ?blur=12.
+// Sample data for `bun start`: ?lang=hu, ?ped=1 (not a freemode character), ?mode=light and ?accent=teal.
 import peds from '../../../peds.json';
 import tattoos from '../../../tattoos.json';
 import { setMock } from '../nui';
@@ -124,7 +124,7 @@ setTimeout(() => {
     theme: {
       mode: params.get('mode') ?? 'dark',
       accent: params.get('accent') ?? undefined,
-      blur: Number(params.get('blur') ?? 0),
+      radius: Number(params.get('radius') ?? 8),
       hasSelector: true,
     },
   });

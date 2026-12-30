@@ -56,7 +56,7 @@ export function PedSection({ editor, actions }: SectionProps) {
   return (
     <div className="flex h-full flex-col gap-3">
       <Search value={search} onChange={setSearch} />
-      <div className="-mx-1 min-h-0 flex-1 overflow-y-auto px-1">
+      <div className="ox-scroll min-h-0 flex-1">
         {models.map((model) => {
           const isSelected = model === editor.data.model;
 
@@ -478,7 +478,7 @@ export function TattooSection({ editor: { data, settings }, actions }: SectionPr
         </Select.Popover>
       </Select>
       <Search value={search} onChange={setSearch} />
-      <div className="-mx-1 min-h-0 flex-1 overflow-y-auto px-1">
+      <div className="ox-scroll min-h-0 flex-1">
         {items.map((tattoo) => {
           const isApplied = applied.some(({ name }) => name === tattoo.name);
           const isShown = preview === tattoo.name;

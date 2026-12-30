@@ -7,7 +7,6 @@ interface Theme {
   mode?: 'dark' | 'light';
   accent?: string;
   radius?: number;
-  blur?: number;
   speed?: number;
   /** Whether ox_lib has a theme window that can be opened. */
   hasSelector?: boolean;

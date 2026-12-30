@@ -14,8 +14,6 @@
 }
 
 :root {
-  --ox-blur: 0px;
-  --ox-opacity: 100%;
   --ox-duration: 180ms;
 }
 
@@ -43,12 +41,21 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Floating panel: the same look as the ox_lib interface, and follows its blur setting. */
+/* Floating panel: the same look as the ox_lib interface. */
 @utility ox-panel {
-  background-color: color-mix(in oklab, var(--overlay) var(--ox-opacity), transparent);
+  background-color: var(--overlay);
   color: var(--overlay-foreground);
   box-shadow: var(--overlay-shadow);
-  backdrop-filter: blur(var(--ox-blur));
+  /* Grows with the theme, but never so round that the corners cut into what is inside. */
+  border-radius: min(var(--radius) * 2.5, 1.75rem);
+}
+
+/* Scrolls next to its content, so that the content stays in line with what is above and below it. */
+@utility ox-scroll {
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  margin-inline-end: -0.875rem;
+  padding-inline-end: 0.5rem;
 }
 
 .ox-enter {
@@ -73,9 +80,18 @@ body {
   }
 }
 
-* {
-  scrollbar-width: thin;
-  scrollbar-color: var(--scrollbar, var(--border)) transparent;
+/* Not `scrollbar-width`: with that, the game draws arrow buttons at both ends. */
+::-webkit-scrollbar {
+  width: 0.375rem;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 1rem;
+  background: color-mix(in oklab, var(--foreground) 25%, transparent);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in oklab, var(--foreground) 40%, transparent);
 }
 
 @media (prefers-reduced-motion: reduce) {

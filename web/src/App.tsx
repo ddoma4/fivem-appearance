@@ -20,7 +20,6 @@ import { useAppearance } from './useAppearance';
 export function App() {
   const [locale, setLocale] = useState(() => parseLocale('{}'));
   const [hasSelector, setHasSelector] = useState(false);
-  const [isBlurred, setBlurred] = useState(false);
   const [section, setSection] = useState('');
   const [dialog, setDialog] = useState<'save' | 'exit'>('save');
   const [isDialogOpen, setDialogOpen] = useState(false);
@@ -30,7 +29,6 @@ export function App() {
   const setTheme = (theme: Events['appearance_theme'] = {}) => {
     applyTheme(theme);
     setHasSelector(theme.hasSelector ?? false);
-    setBlurred((theme.blur ?? 0) > 0);
   };
 
   useEffect(() => {
@@ -135,8 +133,8 @@ export function App() {
 
   return (
     <LocaleContext value={locale}>
-      <main className="ox-panel ox-enter fixed inset-y-6 start-6 flex w-[26rem] overflow-hidden rounded-3xl">
-        <nav className="flex w-14 shrink-0 flex-col items-center gap-1 border-e border-separator py-3">
+      <main className="ox-panel ox-enter fixed inset-y-6 start-6 flex w-[27rem] overflow-hidden">
+        <nav className="flex w-16 shrink-0 flex-col items-center gap-1 border-e border-separator py-4">
           {sections.map(({ id, icon, title }) => (
             <Tooltip key={id} delay={200}>
               <Button
@@ -167,8 +165,11 @@ export function App() {
           )}
         </nav>
         <div className="flex min-w-0 flex-1 flex-col">
-          <h1 className="px-5 pt-4 pb-3 text-lg font-medium">{current?.title}</h1>
-          <div ref={content} className="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto px-5 pt-1 pb-5">
+          <h1 className="px-5 pt-5 pb-3 text-lg font-medium">{current?.title}</h1>
+          <div
+            ref={content}
+            className="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto ps-5 pe-3.5 pt-1 pb-5 [scrollbar-gutter:stable]"
+          >
             {current && <current.Content key={current.id} editor={editor} actions={actions} />}
           </div>
           <footer className="flex gap-2 border-t border-separator px-5 py-4">
@@ -183,17 +184,12 @@ export function App() {
           </footer>
         </div>
       </main>
-      <div className="pointer-events-none fixed start-[27.5rem] end-0 bottom-6 flex justify-center">
+      <div className="pointer-events-none fixed start-[28.5rem] end-0 bottom-6 flex justify-center">
         <div className="pointer-events-auto">
           <Toolbar actions={actions} />
         </div>
       </div>
-      <Modal.Backdrop
-        isOpen={isDialogOpen}
-        onOpenChange={setDialogOpen}
-        isDismissable={false}
-        variant={isBlurred ? 'blur' : 'opaque'}
-      >
+      <Modal.Backdrop isOpen={isDialogOpen} onOpenChange={setDialogOpen} isDismissable={false} variant="opaque">
         <Modal.Container placement="center" size="xs">
           <Modal.Dialog>
             <Modal.Header>

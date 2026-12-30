@@ -57,7 +57,7 @@ export function Toolbar({ actions }: { actions: Actions }) {
   };
 
   return (
-    <div className="ox-panel ox-enter-up flex items-center gap-1 rounded-2xl p-1.5" role="toolbar" aria-label={t.view}>
+    <div className="ox-panel ox-enter-up flex items-center gap-1 p-2" role="toolbar" aria-label={t.view}>
       {cameras.map(([key, icon, text]) => (
         <Hint key={key} text={text}>
           <ToggleButton
