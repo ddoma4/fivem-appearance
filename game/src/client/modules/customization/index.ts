@@ -12,6 +12,7 @@ import { pedModels, getPedAppearance, setPlayerAppearance, totalTattoos } from '
 import { arrayToVector3, isPedMale, Delay } from '../../utils';
 
 import { registerNuiCallbacks } from './nui';
+import { getTheme, registerTheme } from './theme';
 
 // Override native typing
 declare function OpenSequenceTask(): number;
@@ -37,6 +38,8 @@ const CAMERAS = {
   },
 };
 
+const CAMERA_MOVE_TIME = 1000;
+
 const OFFSETS = {
   default: { x: 1.5, y: -1 },
   head: { x: 0.7, y: -0.45 },
@@ -56,7 +59,10 @@ let cameraHandle: number;
 let currentCamera: string;
 let reverseCamera: boolean;
 
-let isCameraInterpolating: boolean;
+/** The camera being moved to, while the view is on its way there. */
+let targetCamera: number;
+let cameraInterval: NodeJS.Timeout;
+let nextCameraMove: () => void;
 
 let PED_TATTOOS: TattooList = {};
 
@@ -243,120 +249,19 @@ export function getConfig(): CustomizationConfig {
   return config;
 }
 
-export function setCamera(key: string): void {
-  if (isCameraInterpolating) {
-    return;
-  }
-
-  if (key !== 'current') {
-    currentCamera = key;
-  }
-
-  const { coords, point } = CAMERAS[currentCamera];
-
-  const reverseFactor = reverseCamera ? -1 : 1;
-
-  if (cameraHandle) {
-    const camCoords = arrayToVector3(
-      GetOffsetFromEntityInWorldCoords(
-        PlayerPedId(),
-        coords.x * reverseFactor,
-        coords.y * reverseFactor,
-        coords.z,
-      ),
-    );
-
-    const camPoint = arrayToVector3(
-      GetOffsetFromEntityInWorldCoords(PlayerPedId(), point.x, point.y, point.z),
-    );
-
-    const tmpCamera = CreateCameraWithParams(
-      'DEFAULT_SCRIPTED_CAMERA',
-      camCoords.x,
-      camCoords.y,
-      camCoords.z,
-      0.0,
-      0.0,
-      0.0,
-      50.0,
-      false,
-      0,
-    );
-    PointCamAtCoord(tmpCamera, camPoint.x, camPoint.y, camPoint.z);
-    SetCamActiveWithInterp(tmpCamera, cameraHandle, 1000, 1, 1);
-
-    isCameraInterpolating = true;
-
-    const updateCameraInterval = setInterval(() => {
-      if (!IsCamInterpolating(cameraHandle) && IsCamActive(tmpCamera)) {
-        DestroyCam(cameraHandle, false);
-        cameraHandle = tmpCamera;
-        isCameraInterpolating = false;
-        clearInterval(updateCameraInterval);
-      }
-    }, 500);
-  } else {
-    const camCoords = arrayToVector3(
-      GetOffsetFromEntityInWorldCoords(PlayerPedId(), coords.x, coords.y, coords.z),
-    );
-
-    const camPoint = arrayToVector3(
-      GetOffsetFromEntityInWorldCoords(PlayerPedId(), point.x, point.y, point.z),
-    );
-
-    cameraHandle = CreateCameraWithParams(
-      'DEFAULT_SCRIPTED_CAMERA',
-      camCoords.x,
-      camCoords.y,
-      camCoords.z,
-      0.0,
-      0.0,
-      0.0,
-      50.0,
-      false,
-      0,
-    );
-    PointCamAtCoord(cameraHandle, camPoint.x, camPoint.y, camPoint.z);
-    SetCamActive(cameraHandle, true);
-  }
+function getOffset({ x, y, z }: Vector3): Vector3 {
+  return arrayToVector3(GetOffsetFromEntityInWorldCoords(PlayerPedId(), x, y, z));
 }
 
-export async function rotateCamera(direction: 'left' | 'right'): Promise<void> {
-  if (isCameraInterpolating) {
-    return;
-  }
+function createCamera(offset: Vector3, pointOffset: Vector3): number {
+  const coords = getOffset(offset);
+  const point = getOffset(pointOffset);
 
-  const { coords, point } = CAMERAS[currentCamera];
-  const offset = OFFSETS[currentCamera];
-
-  let sideFactor: number;
-
-  const reverseFactor = reverseCamera ? -1 : 1;
-
-  if (direction === 'left') {
-    sideFactor = 1;
-  } else if (direction === 'right') {
-    sideFactor = -1;
-  }
-
-  const camCoords = arrayToVector3(
-    GetOffsetFromEntityInWorldCoords(
-      PlayerPedId(),
-      (coords.x + offset.x) * sideFactor * reverseFactor,
-      (coords.y + offset.y) * reverseFactor,
-      coords.z,
-    ),
-  );
-
-  const camPoint = arrayToVector3(
-    GetOffsetFromEntityInWorldCoords(PlayerPedId(), point.x, point.y, point.z),
-  );
-
-  const tmpCamera = CreateCameraWithParams(
+  const camera = CreateCameraWithParams(
     'DEFAULT_SCRIPTED_CAMERA',
-    camCoords.x,
-    camCoords.y,
-    camCoords.z,
+    coords.x,
+    coords.y,
+    coords.z,
     0.0,
     0.0,
     0.0,
@@ -365,20 +270,90 @@ export async function rotateCamera(direction: 'left' | 'right'): Promise<void> {
     0,
   );
 
-  PointCamAtCoord(tmpCamera, camPoint.x, camPoint.y, camPoint.z);
+  PointCamAtCoord(camera, point.x, point.y, point.z);
 
-  SetCamActiveWithInterp(tmpCamera, cameraHandle, 1000, 1, 1);
+  return camera;
+}
 
-  isCameraInterpolating = true;
+function moveCamera(offset: Vector3, pointOffset: Vector3): void {
+  const target = createCamera(offset, pointOffset);
 
-  const updateCameraInterval = setInterval(() => {
-    if (!IsCamInterpolating(cameraHandle) && IsCamActive(tmpCamera)) {
-      DestroyCam(cameraHandle, false);
-      cameraHandle = tmpCamera;
-      isCameraInterpolating = false;
-      clearInterval(updateCameraInterval);
-    }
-  }, 500);
+  if (!cameraHandle) {
+    cameraHandle = target;
+    SetCamActive(target, true);
+    return;
+  }
+
+  SetCamActiveWithInterp(target, cameraHandle, CAMERA_MOVE_TIME, 1, 1);
+
+  targetCamera = target;
+
+  const startTime = GetGameTimer();
+
+  cameraInterval = setInterval(() => {
+    if (GetGameTimer() - startTime < CAMERA_MOVE_TIME || IsCamInterpolating(target)) return;
+
+    clearInterval(cameraInterval);
+    DestroyCam(cameraHandle, false);
+
+    cameraHandle = target;
+    targetCamera = null;
+
+    const move = nextCameraMove;
+    nextCameraMove = null;
+
+    if (move) move();
+  }, 100);
+}
+
+function destroyCameras(): void {
+  clearInterval(cameraInterval);
+
+  if (cameraHandle) DestroyCam(cameraHandle, false);
+  if (targetCamera) DestroyCam(targetCamera, false);
+
+  cameraHandle = null;
+  targetCamera = null;
+  nextCameraMove = null;
+}
+
+export function setCamera(key: string): void {
+  // The camera is still moving, so this one follows when it gets there.
+  if (targetCamera) {
+    nextCameraMove = () => setCamera(key);
+    return;
+  }
+
+  if (key !== 'current') {
+    currentCamera = key;
+  }
+
+  const { coords, point } = CAMERAS[currentCamera];
+  const reverseFactor = reverseCamera ? -1 : 1;
+
+  moveCamera({ x: coords.x * reverseFactor, y: coords.y * reverseFactor, z: coords.z }, point);
+}
+
+export function rotateCamera(direction: 'left' | 'right'): void {
+  if (targetCamera) {
+    nextCameraMove = () => rotateCamera(direction);
+    return;
+  }
+
+  const { coords, point } = CAMERAS[currentCamera];
+  const offset = OFFSETS[currentCamera];
+
+  const sideFactor = direction === 'left' ? 1 : -1;
+  const reverseFactor = reverseCamera ? -1 : 1;
+
+  moveCamera(
+    {
+      x: (coords.x + offset.x) * sideFactor * reverseFactor,
+      y: (coords.y + offset.y) * reverseFactor,
+      z: coords.z,
+    },
+    point,
+  );
 }
 
 export function pedTurnAround(ped: number): void {
@@ -543,7 +518,6 @@ function startPlayerCustomization(
   playerHeading = GetEntityHeading(playerPed);
 
   reverseCamera = false;
-  isCameraInterpolating = false;
 
   setCamera('default');
 
@@ -557,7 +531,7 @@ function startPlayerCustomization(
 
   const nuiMessage = {
     type: 'appearance_display',
-    payload: {},
+    payload: { theme: getTheme() },
   };
 
   SendNuiMessage(JSON.stringify(nuiMessage));
@@ -565,7 +539,7 @@ function startPlayerCustomization(
 
 export function exitPlayerCustomization(appearance?: PedAppearance): void {
   RenderScriptCams(false, false, 0, true, true);
-  DestroyCam(cameraHandle, false);
+  destroyCameras();
   DisplayRadar(true);
   SetNuiFocus(false, false);
 
@@ -599,11 +573,8 @@ export function exitPlayerCustomization(appearance?: PedAppearance): void {
 
   playerCoords = null;
 
-  cameraHandle = null;
   currentCamera = null;
   reverseCamera = null;
-
-  isCameraInterpolating = null;
 }
 
 function onResourceStop(resource: string) {
@@ -617,6 +588,12 @@ function onResourceStop(resource: string) {
 
 export function loadModule(): void {
   registerNuiCallbacks();
+  registerTheme();
+
+  // Sent by the /skin command. The look is not saved, that is up to other scripts.
+  onNet('fivem-appearance:open', () => {
+    if (!config) startPlayerCustomization(() => {});
+  });
 
   on('onResourceStop', onResourceStop);
 

@@ -135,7 +135,33 @@
       "ZONE_LEFT_LEG": "Pierna izquierda",
       "ZONE_RIGHT_LEG": "Pierna derecha"
     },
-    "apply": "Aplicar", 
+    "apply": "Aplicar",
     "delete": "Borrar"
+  },
+  "editor": {
+    "search": "Buscar",
+    "noResults": "Sin resultados",
+    "save": "Guardar",
+    "exit": "Salir",
+    "undo": "Deshacer",
+    "theme": "Tema de la interfaz",
+    "view": "Vista",
+    "camera": "Cuerpo entero",
+    "cameraHead": "Cabeza",
+    "cameraBody": "Torso",
+    "cameraBottom": "Pies",
+    "undress": "Quitar",
+    "hat": "Máscara",
+    "top": "Parte de arriba",
+    "trousers": "Pantalón y zapatos",
+    "turnAround": "Darse la vuelta",
+    "rotateLeft": "Vista desde la izquierda",
+    "rotateRight": "Vista desde la derecha",
+    "secondColor": "Segundo color"
+  },
+  "command": {
+    "notFound": "No hay ningún jugador con el ID %s.",
+    "opened": "Editor de personaje abierto para %s.",
+    "usage": "Uso: skin [ID del jugador]"
   }
 }

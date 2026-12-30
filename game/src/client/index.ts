@@ -278,7 +278,7 @@ export function setPedHair(ped: number, hair: PedHair): void {
 }
 
 export function setPedEyeColor(ped: number, eyeColor: number): void {
-  if (!eyeColor) return;
+  if (eyeColor === undefined || eyeColor === null) return;
 
   SetPedEyeColor(ped, eyeColor);
 }

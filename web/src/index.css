@@ -1,0 +1,86 @@
+@import 'tailwindcss';
+@import '@heroui/styles';
+@import '@fontsource/poppins/latin-400.css';
+@import '@fontsource/poppins/latin-500.css';
+@import '@fontsource/poppins/latin-ext-400.css';
+@import '@fontsource/poppins/latin-ext-500.css';
+/* Poppins has no Greek or Cyrillic letters: those come from Inter. */
+@import '@fontsource-variable/inter';
+@import '@fortawesome/fontawesome-free/css/fontawesome.css';
+@import '@fortawesome/fontawesome-free/css/solid.css';
+
+@theme {
+  --font-sans: 'Poppins', 'Inter Variable', system-ui, sans-serif;
+}
+
+:root {
+  --ox-blur: 0px;
+  --ox-opacity: 100%;
+  --ox-duration: 180ms;
+}
+
+/* Everything is sized in rem, so the interface scales with the resolution (16px at 1080p). */
+html {
+  font-size: max(12px, 1.4815vh);
+}
+
+/*
+ * The game draws this page in an iframe. A `color-scheme` that differs from the
+ * parent makes Chromium paint an opaque canvas over the game, so it stays normal.
+ */
+html,
+body {
+  color-scheme: normal !important;
+  background: transparent !important;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  color: var(--foreground);
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Floating panel: the same look as the ox_lib interface, and follows its blur setting. */
+@utility ox-panel {
+  background-color: color-mix(in oklab, var(--overlay) var(--ox-opacity), transparent);
+  color: var(--overlay-foreground);
+  box-shadow: var(--overlay-shadow);
+  backdrop-filter: blur(var(--ox-blur));
+}
+
+.ox-enter {
+  animation: ox-enter calc(var(--ox-duration) * 1.4) ease-out;
+}
+
+.ox-enter-up {
+  animation: ox-enter-up calc(var(--ox-duration) * 1.4) ease-out;
+}
+
+@keyframes ox-enter {
+  from {
+    opacity: 0;
+    translate: -1.5rem 0;
+  }
+}
+
+@keyframes ox-enter-up {
+  from {
+    opacity: 0;
+    translate: 0 1rem;
+  }
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar, var(--border)) transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ox-enter,
+  .ox-enter-up {
+    animation-duration: 1ms;
+  }
+}

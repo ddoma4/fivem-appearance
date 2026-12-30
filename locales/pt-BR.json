@@ -80,7 +80,7 @@
       "title": "Cabelo",
       "style": "Estilo",
       "color": "Cor",
-      "highlight": "Reflexo", 
+      "highlight": "Reflexo",
       "fade": "Desvaneça"
     },
     "opacity": "Opacidade",
@@ -134,8 +134,34 @@
       "ZONE_RIGHT_ARM": "Braço direito",
       "ZONE_LEFT_LEG": "Perna esquerda",
       "ZONE_RIGHT_LEG": "Perna direita"
-    }, 
+    },
     "apply": "Aplicar",
     "delete": "Apagar"
+  },
+  "editor": {
+    "search": "Buscar",
+    "noResults": "Nenhum resultado",
+    "save": "Salvar",
+    "exit": "Sair",
+    "undo": "Desfazer",
+    "theme": "Tema da interface",
+    "view": "Visão",
+    "camera": "Corpo inteiro",
+    "cameraHead": "Cabeça",
+    "cameraBody": "Parte superior",
+    "cameraBottom": "Pés",
+    "undress": "Tirar",
+    "hat": "Máscara",
+    "top": "Parte de cima",
+    "trousers": "Calça e sapatos",
+    "turnAround": "Virar-se",
+    "rotateLeft": "Vista da esquerda",
+    "rotateRight": "Vista da direita",
+    "secondColor": "Segunda cor"
+  },
+  "command": {
+    "notFound": "Não há jogador com o ID %s.",
+    "opened": "Editor de personagem aberto para %s.",
+    "usage": "Uso: skin [ID do jogador]"
   }
 }

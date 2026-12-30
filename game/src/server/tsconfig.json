@@ -1,0 +1,10 @@
+{
+  "compilerOptions": {
+    "module": "es6",
+    "target": "esnext",
+    "lib": ["es2021"],
+    "types": ["@citizenfx/server", "@types/node"],
+    "moduleResolution": "node"
+  },
+  "include": ["./**/*"]
+}

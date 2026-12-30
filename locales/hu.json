@@ -1,0 +1,167 @@
+{
+  "modal": {
+    "save": {
+      "title": "Mented a kinézetet?",
+      "description": "A karaktered így fog kinézni"
+    },
+    "exit": {
+      "title": "Kilépsz mentés nélkül?",
+      "description": "A módosítások elvesznek"
+    },
+    "accept": "Igen",
+    "decline": "Nem"
+  },
+  "ped": {
+    "title": "Karakter",
+    "model": "Modell"
+  },
+  "headBlend": {
+    "title": "Öröklődés",
+    "shape": {
+      "title": "Arc",
+      "firstOption": "Apa",
+      "secondOption": "Anya",
+      "mix": "Arány"
+    },
+    "skin": {
+      "title": "Bőr",
+      "firstOption": "Apa",
+      "secondOption": "Anya",
+      "mix": "Arány"
+    }
+  },
+  "faceFeatures": {
+    "title": "Arcvonások",
+    "nose": {
+      "title": "Orr",
+      "width": "Szélesség",
+      "height": "Magasság",
+      "size": "Méret",
+      "boneHeight": "Orrcsont magassága",
+      "boneTwist": "Orrcsont ferdesége",
+      "peakHeight": "Orrhegy magassága"
+    },
+    "eyebrows": {
+      "title": "Szemöldök",
+      "height": "Magasság",
+      "depth": "Mélység"
+    },
+    "cheeks": {
+      "title": "Orca",
+      "boneHeight": "Arccsont magassága",
+      "boneWidth": "Arccsont szélessége",
+      "width": "Szélesség"
+    },
+    "eyesAndMouth": {
+      "title": "Szem és száj",
+      "eyesOpening": "Szem nyitottsága",
+      "lipsThickness": "Ajak vastagsága"
+    },
+    "jaw": {
+      "title": "Állkapocs",
+      "width": "Szélesség",
+      "size": "Méret"
+    },
+    "chin": {
+      "title": "Áll",
+      "lowering": "Leengedés",
+      "length": "Hosszúság",
+      "size": "Méret",
+      "hole": "Gödröcske mérete"
+    },
+    "neck": {
+      "title": "Nyak",
+      "thickness": "Vastagság"
+    }
+  },
+  "headOverlays": {
+    "title": "Megjelenés",
+    "hair": {
+      "title": "Haj",
+      "style": "Stílus",
+      "color": "Szín",
+      "highlight": "Melír",
+      "fade": "Átmenet"
+    },
+    "opacity": "Erősség",
+    "style": "Stílus",
+    "color": "Szín",
+    "blemishes": "Bőrhibák",
+    "beard": "Szakáll",
+    "eyebrows": "Szemöldök",
+    "ageing": "Öregedés",
+    "makeUp": "Smink",
+    "blush": "Pirosító",
+    "complexion": "Arcszín",
+    "sunDamage": "Napégés",
+    "lipstick": "Rúzs",
+    "moleAndFreckles": "Anyajegyek és szeplők",
+    "chestHair": "Mellszőrzet",
+    "bodyBlemishes": "Test bőrhibái",
+    "eyeColor": "Szemszín"
+  },
+  "components": {
+    "title": "Ruházat",
+    "drawable": "Fajta",
+    "texture": "Minta",
+    "mask": "Maszk",
+    "upperBody": "Kezek",
+    "lowerBody": "Nadrág",
+    "bags": "Táska és ejtőernyő",
+    "shoes": "Cipő",
+    "scarfAndChains": "Sál és nyaklánc",
+    "shirt": "Póló",
+    "bodyArmor": "Testpáncél",
+    "decals": "Matricák",
+    "jackets": "Kabát"
+  },
+  "props": {
+    "title": "Kiegészítők",
+    "drawable": "Fajta",
+    "texture": "Minta",
+    "hats": "Kalap és sisak",
+    "glasses": "Szemüveg",
+    "ear": "Fülbevaló",
+    "watches": "Óra",
+    "bracelets": "Karkötő"
+  },
+  "tattoos": {
+    "title": "Tetoválások",
+    "items": {
+      "ZONE_TORSO": "Törzs",
+      "ZONE_HEAD": "Fej",
+      "ZONE_LEFT_ARM": "Bal kar",
+      "ZONE_RIGHT_ARM": "Jobb kar",
+      "ZONE_LEFT_LEG": "Bal láb",
+      "ZONE_RIGHT_LEG": "Jobb láb"
+    },
+    "apply": "Felrakás",
+    "delete": "Törlés"
+  },
+  "editor": {
+    "search": "Keresés",
+    "noResults": "Nincs találat",
+    "save": "Mentés",
+    "exit": "Kilépés",
+    "undo": "Visszaállítás",
+    "theme": "Felület témája",
+    "view": "Nézet",
+    "camera": "Egész test",
+    "cameraHead": "Fej",
+    "cameraBody": "Felsőtest",
+    "cameraBottom": "Lábfej",
+    "undress": "Levétel",
+    "hat": "Maszk",
+    "top": "Felső",
+    "trousers": "Nadrág és cipő",
+    "turnAround": "Megfordulás",
+    "rotateLeft": "Nézet balról",
+    "rotateRight": "Nézet jobbról",
+    "secondColor": "Második szín"
+  },
+  "command": {
+    "notFound": "Nincs %s azonosítójú játékos.",
+    "opened": "Karakterszerkesztő megnyitva neki: %s.",
+    "usage": "Használat: skin [játékos azonosító]"
+  }
+}

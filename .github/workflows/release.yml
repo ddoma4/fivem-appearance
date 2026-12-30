@@ -23,8 +23,11 @@ jobs:
       - name: Set env
         run: echo "RELEASE_VERSION=${GITHUB_REF#refs/*/}" >> $GITHUB_ENV
 
+      - name: Install Bun
+        uses: oven-sh/setup-bun@v2
+
       - name: Install dependencies and run build
-        run: yarn build
+        run: bun run build
 
       - name: Bundle files
         run: |

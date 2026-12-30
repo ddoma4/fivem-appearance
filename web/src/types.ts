@@ -1,3 +1,7 @@
+import type en from '../../locales/en.json';
+
+export type Locale = typeof en;
+
 export interface PedHeadBlend {
   shapeFirst: number;
   shapeSecond: number;
@@ -206,23 +210,6 @@ export interface CustomizationConfig {
   tattoos: boolean;
   allowExit: boolean;
   automaticFade: boolean;
-}
-
-export interface CameraState {
-  head: boolean;
-  body: boolean;
-  bottom: boolean;
-}
-
-export interface ClothesState {
-  head: boolean;
-  body: boolean;
-  bottom: boolean;
-}
-
-export interface RotateState {
-  left: boolean;
-  right: boolean;
 }
 
 export interface Tattoo {

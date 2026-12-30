@@ -5,9 +5,9 @@
   "author": "snakewiz",
   "license": "MIT",
   "scripts": {
-    "build:game": "cd game && yarn && yarn build",
-    "build:web": "cd web && yarn && yarn build",
-    "build": "yarn build:game && yarn build:web",
-    "release": "yarn build && node release.js"
+    "build:game": "cd game && bun install && bun run build",
+    "build:web": "cd web && bun install && bun run build",
+    "build": "bun run build:game && bun run build:web",
+    "release": "bun run build && node release.js"
   }
 }

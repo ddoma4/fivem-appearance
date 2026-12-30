@@ -135,7 +135,33 @@
       "ZONE_LEFT_LEG": "Levá Noha",
       "ZONE_RIGHT_LEG": "Pravá Noha"
     },
-    "apply": "Potvrdit", 
+    "apply": "Potvrdit",
     "delete": "Vymazat"
+  },
+  "editor": {
+    "search": "Hledat",
+    "noResults": "Žádné výsledky",
+    "save": "Uložit",
+    "exit": "Odejít",
+    "undo": "Vrátit",
+    "theme": "Motiv rozhraní",
+    "view": "Pohled",
+    "camera": "Celé tělo",
+    "cameraHead": "Hlava",
+    "cameraBody": "Horní část těla",
+    "cameraBottom": "Chodidla",
+    "undress": "Svléknout",
+    "hat": "Maska",
+    "top": "Vršek",
+    "trousers": "Kalhoty a boty",
+    "turnAround": "Otočit se",
+    "rotateLeft": "Pohled zleva",
+    "rotateRight": "Pohled zprava",
+    "secondColor": "Druhá barva"
+  },
+  "command": {
+    "notFound": "Hráč s ID %s neexistuje.",
+    "opened": "Editor postavy otevřen pro: %s.",
+    "usage": "Použití: skin [ID hráče]"
   }
 }

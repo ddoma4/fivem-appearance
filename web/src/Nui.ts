@@ -1,58 +1,42 @@
-import { mocks } from './mock';
+import { useEffect, useRef } from 'react';
+import type { Theme } from './theme';
 
-interface Events {
-  [key: string]: any;
+export interface Events {
+  appearance_display: { theme?: Theme & { hasSelector?: boolean } };
+  appearance_hide: object;
+  appearance_theme: Theme & { hasSelector?: boolean };
 }
 
 declare function GetParentResourceName(): string;
 
-const events: Events = {};
+type Mock = (event: string, data: unknown) => unknown;
+let mock: Mock | undefined;
 
-async function post(event: string, data = {}): Promise<any> {
-  if (!import.meta.env.PROD) {
-    if (!mocks[event]) return;
+/** Answers the requests while developing in a browser. */
+export const setMock = (value: Mock) => (mock = value);
 
-    return mocks[event](data);
-  }
+export async function post<T = unknown>(event: string, data: unknown = {}): Promise<T> {
+  if (mock) return structuredClone(mock(event, data)) as T;
 
-  const url = `https://${GetParentResourceName()}/${event}`;
-
-  const response = await fetch(url, {
+  const response = await fetch(`https://${GetParentResourceName()}/${event}`, {
     method: 'post',
-    headers: {
-      'Content-type': 'application/json; charset=UTF-8',
-    },
+    headers: { 'Content-Type': 'application/json; charset=UTF-8' },
     body: JSON.stringify(data),
   });
 
   return response.json();
 }
 
-function onEvent(type: string, func: any): void {
-  if (events[type]) {
-    console.log(`[Nui] Event ${type} is already declared.`);
-    return;
-  }
-  events[type] = func;
+export function useNuiEvent<T extends keyof Events>(type: T, handler: (payload: Events[T]) => void) {
+  const latest = useRef(handler);
+  latest.current = handler;
+
+  useEffect(() => {
+    const listener = ({ data }: MessageEvent) => {
+      if (data?.type === type) latest.current(data.payload);
+    };
+
+    window.addEventListener('message', listener);
+    return () => window.removeEventListener('message', listener);
+  }, [type]);
 }
-
-function emitEvent(type: string, payload: any): void {
-  window.dispatchEvent(
-    new MessageEvent('message', {
-      data: { type, payload },
-    }),
-  );
-}
-
-const Nui = { post, onEvent, emitEvent };
-
-export default Nui;
-
-export const EventListener = () => {
-  window.addEventListener('message', (e: MessageEvent) => {
-    if (!events[e.data.type]) return;
-    events[e.data.type](e.data.payload);
-  });
-
-  return null;
-};

@@ -2,7 +2,7 @@
   "modal": {
     "save": {
       "title": "Save customization",
-      "description": "You will remain ugly"
+      "description": "Your character will keep this look"
     },
     "exit": {
       "title": "Exit customization",
@@ -80,7 +80,7 @@
       "title": "Hair",
       "style": "Style",
       "color": "Color",
-      "highlight": "Highlight", 
+      "highlight": "Highlight",
       "fade": "Fade"
     },
     "opacity": "Opacity",
@@ -91,7 +91,7 @@
     "eyebrows": "Eyebrows",
     "ageing": "Ageing",
     "makeUp": "Make up",
-    "blush": "Bblush",
+    "blush": "Blush",
     "complexion": "Complexion",
     "sunDamage": "Sun damage",
     "lipstick": "Lipstick",
@@ -109,7 +109,7 @@
     "lowerBody": "Legs",
     "bags": "Bags and parachute",
     "shoes": "Shoes",
-    "scarfAndChains": "Scarf and chais",
+    "scarfAndChains": "Scarf and chains",
     "shirt": "Shirt",
     "bodyArmor": "Body armor",
     "decals": "Decals",
@@ -124,7 +124,7 @@
     "ear": "Ear",
     "watches": "Watches",
     "bracelets": "Bracelets"
-  }, 
+  },
   "tattoos": {
     "title": "Tattoos",
     "items": {
@@ -135,7 +135,33 @@
       "ZONE_LEFT_LEG": "Left leg",
       "ZONE_RIGHT_LEG": "Right leg"
     },
-    "apply": "Apply", 
+    "apply": "Apply",
     "delete": "Delete"
+  },
+  "editor": {
+    "search": "Search",
+    "noResults": "No results",
+    "save": "Save",
+    "exit": "Exit",
+    "undo": "Undo",
+    "theme": "Interface theme",
+    "view": "View",
+    "camera": "Whole body",
+    "cameraHead": "Head",
+    "cameraBody": "Upper body",
+    "cameraBottom": "Feet",
+    "undress": "Take off",
+    "hat": "Mask",
+    "top": "Top",
+    "trousers": "Trousers and shoes",
+    "turnAround": "Turn around",
+    "rotateLeft": "View from the left",
+    "rotateRight": "View from the right",
+    "secondColor": "Second color"
+  },
+  "command": {
+    "notFound": "There is no player with ID %s.",
+    "opened": "Opened the character editor for %s.",
+    "usage": "Usage: skin [player ID]"
   }
 }

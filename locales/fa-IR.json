@@ -124,7 +124,7 @@
     "ear": "وسایل گوش",
     "watches": "ساعت",
     "bracelets": "دستبند"
-  }, 
+  },
   "tattoos": {
     "title": "تتو ها",
     "items": {
@@ -135,7 +135,33 @@
       "ZONE_LEFT_LEG": "پای چپ",
       "ZONE_RIGHT_LEG": "پای راست"
     },
-    "apply": "اعمال کردن این تتو", 
+    "apply": "اعمال کردن این تتو",
     "delete": "پاک کردن این تتو"
+  },
+  "editor": {
+    "search": "جستجو",
+    "noResults": "نتیجه‌ای یافت نشد",
+    "save": "ذخیره",
+    "exit": "خروج",
+    "undo": "بازگردانی",
+    "theme": "پوسته رابط",
+    "view": "نما",
+    "camera": "تمام بدن",
+    "cameraHead": "سر",
+    "cameraBody": "بالاتنه",
+    "cameraBottom": "پاها",
+    "undress": "درآوردن",
+    "hat": "ماسک",
+    "top": "بالاپوش",
+    "trousers": "شلوار و کفش",
+    "turnAround": "چرخیدن",
+    "rotateLeft": "نما از چپ",
+    "rotateRight": "نما از راست",
+    "secondColor": "رنگ دوم"
+  },
+  "command": {
+    "notFound": "بازیکنی با شناسه %s وجود ندارد.",
+    "opened": "ویرایشگر شخصیت برای %s باز شد.",
+    "usage": "نحوه استفاده: skin [شناسه بازیکن]"
   }
 }
